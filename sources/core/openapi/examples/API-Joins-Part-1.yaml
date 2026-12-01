@@ -17,14 +17,14 @@ paths:
         page conforms to OGC API - Common - Part 1: Core'
       operationId: landingPage
       responses:
-        200:
+        '200':
           description: Links to the API definition, the conformance statements and to the
             feature collections.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/LandingPageResponseObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -36,13 +36,13 @@ paths:
       description: 'Conformance classes of OGC API - Joins implementation.'
       operationId: conformance
       responses:
-        200:
+        '200':
           description: List of the conformance classes that the API conforms to.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ConformanceResponseObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -89,25 +89,25 @@ paths:
         style: form
         explode: false
       responses:
-        200:
+        '200':
           description: A list of available collections
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CollectionsResponseObject'
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Collections not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -125,25 +125,25 @@ paths:
         schema:
           type: string
       responses:
-        200:
+        '200':
           description: Metadata on a specific collection
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CollectionResponseObject'
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Collection not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -161,25 +161,25 @@ paths:
         schema:
           type: string
       responses:
-        200:
+        '200':
           description: Key fields of a specific collection
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CollectionKeysResponseObject'
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Collection key fields not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -216,25 +216,25 @@ paths:
         style: form
         explode: false
       responses:
-        200:
+        '200':
           description: A list of available join sources
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CollectionJoinsResponseObject'
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Collection join sources not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -255,14 +255,18 @@ paths:
           multipart/form-data:
             schema:
               type: object
+              required:
+                - collectionKey
+                - rightDatasetResourceType
+                - rightDatasetMimeType
+                - rightDatasetKey
+                - rightDatasetOptions
               properties:
                 collectionKey:
                   type: string
-                  required: false
                   description: The value of the `id` attribute of an object in the `keys` array the Collection’s Key Fields response of this collection. The collectionKey value will be used as a join key in the data joining.
                 rightDatasetResourceType:
                   type: string
-                  required: true
                   description: The resource type of the right dataset. The `FileUpload` value indicates that the right dataset is provided via file upload. The uploaded file is defined with the rightDatasetFile parameter. The `FileURL` indicates that the right dataset is provided via a URL link. The `OgcAPI` value indicates that the right dataset is provided via an external OGC API. The `FileURL` and `OgcAPI` addresses are defined with the rightDatasetURL parameter.
                   enum:
                   - FileUpload
@@ -270,51 +274,46 @@ paths:
                   - OgcAPI
                 rightDatasetMimeType:
                   type: string
-                  required: true
                   description: The mime type of the right dataset. The server implementations must support the mime type 'text/csv' and they can support any other formats.
                   enum:
                   - text/csv
                 rightDatasetFile:
-                  required: false
-                  $ref: '#/components/schemas/FormDataContentDisposition'
+                  allOf:
+                    - $ref: '#/components/schemas/FormDataContentDisposition'
                   description: The right dataset file (uploaded file). The parameter is used when the rightDatasetResourceType parameter value is `FileUpload`.
                 rightDatasetUrl:
                   type: string
-                  required: false
                   description: A URL link to the right dataset. The parameter is used when the rightDatasetResourceType parameter value is `FileURL` or `OgcAPI`.
                 rightDatasetKey:
                   type: string
-                  required: true
                   description: The key field in the right dataset that contains the key values that will be used in the join operation.
                 rightDatasetJoinFields:
                   type: string
-                  required: false
                   description: The fields in the right dataset that will be saved to the join source. If omitted, all fields will be saved to the join source.
                 rightDatasetOptions:
                   type: string
-                  required: true
                   description: File format-specific key-value parameter options for the right dataset. The parameters are given as a JSON object that contains key-value pairs. For the rightDatasetMimeType parameter value `text/csv`, the mandatory key is `delimiter` that indicates the csv file's delimiter character. In addition, recommended keys are `headerRow`, that indicates the row number of the csv file's header row (if omitted, header row is expected to be at the first row of the CSV file) and `dataStartRow` that indictes the row number where the data values start (if omitted, data start row is expected to be at the second row of the CSV file).
                   example: {"delimiter":";","headerRow":1,"dataStartRow":2}
       responses:
-        201:
+        '201':
           description: Created join source
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/JoinSourceResponseObject'
-        400:
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Collection not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -337,25 +336,25 @@ paths:
         schema:
           type: string
       responses:
-        200:
+        '200':
           description: Metadata on a specific join source
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/JoinSourceResponseObject'
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Join not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -377,21 +376,21 @@ paths:
         schema:
           type: string
       responses:
-        204:
+        '204':
           description: Join source deleted
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        404:
+        '404':
           description: Join source not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -415,25 +414,25 @@ paths:
         schema:
           type: string
       responses:
-        200:
+        '200':
           description: Items of the collection, including possibly joined values from join source
           content:
             application/json:
               schema:
                 $ref: 'https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/Features'
-        400:
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
                 $ref: 'https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter'
-        404:
+        '404':
           description: Collection items not found
           content:
             application/json:
               schema:
                 $ref: 'https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -449,10 +448,17 @@ paths:
           multipart/form-data:
             schema:
               type: object
+              required:
+                - leftDatasetResourceType
+                - leftDatasetMimeType
+                - leftDatasetKey
+                - rightDatasetResourceType
+                - rightDatasetMimeType
+                - rightDatasetKey
+                - rightDatasetOptions
               properties:
                 leftDatasetResourceType:
                   type: string
-                  required: true
                   description: The resource type of the left dataset. The `FileUpload` value indicates that the left dataset is provided via file upload. The uploaded file is defined with the leftDatasetFile parameter. The `FileURL` indicates that the left dataset is provided via a URL link. The `OgcAPI` value indicates that the left dataset is provided via an external OGC API. The `FileURL` and `OgcAPI` addresses are defined with the rightDatasetURL parameter.
                   enum:
                   - FileUpload
@@ -460,30 +466,25 @@ paths:
                   - OgcAPI
                 leftDatasetMimeType:
                   type: string
-                  required: true
                   description: The mime type of the left dataset. The server implementations must support the mime type 'application/geo+json' and they can support any other formats.
                   enum:
                   - application/geo+json
                 leftDatasetFile:
-                  required: false
-                  $ref: '#/components/schemas/FormDataContentDisposition'
+                  allOf:
+                    - $ref: '#/components/schemas/FormDataContentDisposition'
                   description: The left dataset file (uploaded file). The parameter is used when the leftDatasetResourceType parameter value is `FileUpload`.
                 leftDatasetUrl:
                   type: string
-                  required: false
                   description: A URL link to the left dataset. The parameter is used when the leftDatasetResourceType parameter value is `FileURL` or `OgcAPI`.
                 leftDatasetKey:
                   type: string
-                  required: true
                   description: The key field in the left dataset that contains the key values that will be used in the join operation. For GeoJSON format, the value of the leftDatasetKey parameter is the JSONPath string to the field that contains the key values.
                 leftDatasetOptions:
                   type: string
-                  required: false
                   description: File format-specific key-value parameter options for the left dataset. The parameters are given as a JSON object that contains key-value pairs.
                   example: {"option1":"value1", "option2":"value2"}
                 rightDatasetResourceType:
                   type: string
-                  required: true
                   description: The resource type of the right dataset. The `FileUpload` value indicates that the right dataset is provided via file upload. The uploaded file is defined with the rightDatasetFile parameter. The `FileURL` indicates that the right dataset is provided via a URL link. The `OgcAPI` value indicates that the right dataset is provided via an external OGC API. The `FileURL` and `OgcAPI` addresses are defined with the rightDatasetURL parameter.
                   enum:
                   - FileUpload
@@ -491,43 +492,38 @@ paths:
                   - OgcAPI
                 rightDatasetMimeType:
                   type: string
-                  required: true
                   description: The mime type of the right dataset. The server implementations must support the mime type 'text/csv' and they can support any other formats.
                   enum:
                   - text/csv
                 rightDatasetFile:
-                  required: false
-                  $ref: '#/components/schemas/FormDataContentDisposition'
+                  allOf:
+                    - $ref: '#/components/schemas/FormDataContentDisposition'
                   description: The right dataset file (uploaded file). The parameter is used when the rightDatasetResourceType parameter value is `FileUpload`.
                 rightDatasetUrl:
                   type: string
-                  required: false
                   description: A URL link to the right dataset. The parameter is used when the rightDatasetResourceType parameter value is `FileURL` or `OgcAPI`.
                 rightDatasetKey:
                   type: string
-                  required: true
                   description: The key field in the right dataset that contains the key values that will be used in the join operation.
                 rightDatasetJoinFields:
                   type: string
-                  required: false
                   description: The fields in the right dataset that will be will be joined to the left dataset. If omitted, all fields will be joined to the right dataset.
                 rightDatasetOptions:
                   type: string
-                  required: true
                   description: File format-specific key-value parameter options for the right dataset. The parameters are given as a JSON object that contains key-value pairs. For the rightDatasetMimeType parameter value `text/csv`, the mandatory key is `delimiter` that indicates the csv file's delimiter character. In addition, recommended keys are `headerRow`, that indicates the row number of the csv file's header row (if omitted, header row is expected to be at the first row of the CSV file) and `dataStartRow` that indictes the row number where the data values start (if omitted, data start row is expected to be at the second row of the CSV file).
                   example: {"delimiter":";","headerRow":1,"dataStartRow":2}
       responses:
-        200:
+        '200':
           description: Response of the join operation
           content:
             application/geo+json: {}
-        400:
+        '400':
           description: Bad Request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExceptionObject'
-        500:
+        '500':
           description: A server error occurred
           content:
             application/json:
@@ -774,9 +770,10 @@ components:
           type: string
           default: feature
         dataType:
+          allOf:
+            - $ref: '#/components/schemas/DataTypeObject'
           title: Nature of the data in the collection
-          description: Nature of the data in the collection. For example, this could be set to `map`, `vector` or `coverage`. It is not an indication of the available data access mechanism, but a hint regarding the internal representation of the data.
-            $ref: '#/components/schemas/DataTypeObject'
+          description: Nature of the data in the collection. For example, this could be set to `map`, `vector` or `coverage`. It is not an indication of the available data access mechanism, but a hint regarding the internal representation of the data.   
         featureTypes:
           title: Feature type(s) present in the collection
           description: The list of feature (or coverage) type(s) which are present inside the collection. This is useful for associating the relevant portrayal rules of a style.
@@ -883,121 +880,125 @@ components:
           description: |-
             The name of the role or position of the responsible person taken
             from the organization's formal organizational hierarchy or chart.
-          organization:
-            type: string
-            title: Name of the organization
-            description: Organization/affiliation of the contact.
-          logo:
-            title: Logo of the contact
-            description: |-
-              Link to a graphic identifying a contact. The link relation should be `icon`
-              and the media type should be an image media type.
+        organization:
+          type: string
+          title: Name of the organization
+          description: Organization/affiliation of the contact.
+        logo:
+          title: Logo of the contact
+          description: |-
+            Link to a graphic identifying a contact. The link relation should be `icon`
+            and the media type should be an image media type.
+          allOf:
+            - $ref: '#/components/schemas/Link'
+            - type: object
+              required:
+                - rel
+                - type
+              properties:
+                rel:
+                  enum:
+                    - icon
+        phones:
+          type: array
+          title: Telephone numbers
+          description: Telephone numbers at which contact can be made.
+          items:
+            type: object
+            required:
+              - value
+            properties:
+              value:
+                type: string
+                title: Phone number.
+                description: The value is the phone number itself.
+                pattern: "^\\+[1-9]{1}[0-9]{3,14}$"
+                example: "+14165550142"
+              roles:
+                allOf:
+                  - $ref: '#/components/schemas/RolesObject'
+                title: Type of phone number.
+                description: The type of phone number (e.g. home, work, fax, etc.).         
+        emails:
+          type: array
+          title: Email addresses
+          description: Email addresses at which contact can be made.
+          items:
+            type: object
+            required:
+              - value
+            properties:
+              value:
+                type: string
+                title: Email address
+                description: The value is the email itself.
+                format: email
+              roles:
+                allOf:
+                  - $ref: '#/components/schemas/RolesObject'
+                title: Type of email
+                description: The type of email (e.g. home, work, etc.).
+        addresses:
+          type: array
+          title: Postal addresses
+          description: Physical locations at which contact can be made.
+          items:
+            type: object
+            properties:
+              deliveryPoint:
+                type: array
+                title: Details of the address
+                description: Address lines for the location (e.g. street name and door number).
+                items:
+                  type: string
+              city:
+                type: string
+                title: City
+                description: City for the location.
+              administrativeArea:
+                type: string
+                title: State of province
+                description: State or province of the location.
+              postalCode:
+                type: string
+                title: Postal code
+                description: ZIP or other postal code.
+              country:
+                type: string
+                title: Country
+                description: Country of the physical address.  ISO 3166-1 is recommended.
+              roles:
+                allOf:
+                  - $ref: '#/components/schemas/RolesObject'
+                title: Type of postal address
+                description: The type of postal address (e.g. office, home, etc.).
+        links:
+          type: array
+          title: Links about the contact
+          description: On-line information about the contact.
+          items:
             allOf:
               - $ref: '#/components/schemas/Link'
               - type: object
                 required:
-                  - rel
                   - type
-                properties:
-                  rel:
-                    enum:
-                      - icon
-          phones:
-            type: array
-            title: Telephone numbers
-            description: Telephone numbers at which contact can be made.
-            items:
-              type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: string
-                  title: Phone number.
-                  description: The value is the phone number itself.
-                  pattern: "^\\+[1-9]{1}[0-9]{3,14}$"
-                  example: "+14165550142"
-                roles:
-                  title: Type of phone number.
-                  description: The type of phone number (e.g. home, work, fax, etc.).
-                  $ref: '#/components/schemas/RolesObject'
-          emails:
-            type: array
-            title: Email addresses
-            description: Email addresses at which contact can be made.
-            items:
-              type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: string
-                  title: Email address
-                  description: The value is the email itself.
-                  format: email
-                roles:
-                  title: Type of email
-                  description: The type of email (e.g. home, work, etc.).
-                  $ref: '#/components/schemas/RolesObject'
-          addresses:
-            type: array
-            title: Postal addresses
-            description: Physical locations at which contact can be made.
-            items:
-              type: object
-              properties:
-                deliveryPoint:
-                  type: array
-                  title: Details of the address
-                  description: Address lines for the location (e.g. street name and door number).
-                  items:
-                    type: string
-                city:
-                  type: string
-                  title: City
-                  description: City for the location.
-                administrativeArea:
-                  type: string
-                  title: State of province
-                  description: State or province of the location.
-                postalCode:
-                  type: string
-                  title: Postal code
-                  description: ZIP or other postal code.
-                country:
-                  type: string
-                  title: Country
-                  description: Country of the physical address.  ISO 3166-1 is recommended.
-                roles:
-                  title: Type of postal address
-                  description: The type of postal address (e.g. office, home, etc.).
-                  $ref: '#/components/schemas/RolesObject'
-          links:
-            type: array
-            title: Links about the contact
-            description: On-line information about the contact.
-            items:
-              allOf:
-                - $ref: '#/components/schemas/Link'
-                - type: object
-                  required:
-                    - type
-          hoursOfService:
-            type: string
-            title: Hours of service
-            description: Time period when the contact can be contacted.
-            example: "Hours: Mo-Fr 10am-7pm Sa 10am-22pm Su 10am-21pm"
-          contactInstructions:
-            type: string
-            title: Contact instructions
-            description: Supplemental instructions on how or when to contact can be made.
-          roles:
-            title: Types of contact person
-            description:
-              The set of named duties, job functions and/or permissions
-              associated with this contact.
-              (e.g. developer, administrator, etc.).
-            $ref: '#/components/schemas/RolesObject'
+        hoursOfService:
+          type: string
+          title: Hours of service
+          description: Time period when the contact can be contacted.
+          example: "Hours: Mo-Fr 10am-7pm Sa 10am-22pm Su 10am-21pm"
+        contactInstructions:
+          type: string
+          title: Contact instructions
+          description: Supplemental instructions on how or when to contact can be made.
+        roles:
+          allOf:
+            - $ref: '#/components/schemas/RolesObject'
+          title: Types of contact person
+          description:
+            The set of named duties, job functions and/or permissions
+            associated with this contact.
+            (e.g. developer, administrator, etc.).  
     FormatObject:
       type: object
       anyOf:
@@ -1531,7 +1532,7 @@ components:
           description: Identifier of the key field.
         type:
           type: string
-          desciption: Data type of the key field.
+          description: Data type of the key field.
           example: string
     CollectionJoinsResponseObject:
       required:
@@ -1584,7 +1585,8 @@ components:
       type: object
       properties:
         details:
-          $ref: '#/components/schemas/DetailsObject'
+          allOf:
+            - $ref: '#/components/schemas/DetailsObject'
           description: Details of the join source.
         id:
           type: string
