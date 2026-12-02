@@ -1,0 +1,14 @@
+[[ats_data_joining_collections-collectionid-items-get-success-numberJoined]]
+
+[abstract_test]
+====
+[%metadata]
+identifier:: /conf/data-joining/collections-collectionid-items-get-success-numberJoined
+target:: /req/data-joining/collections-collectionid-items-get-success-numberJoined
+test-purpose:: Validate the `numberJoined` property returned with a Collection's Features response.
+test-method::
++
+--
+. Validate that the value of the `numberJoined` property is identical to the number of features in the feature collection that contain joined properties.
+--
+====

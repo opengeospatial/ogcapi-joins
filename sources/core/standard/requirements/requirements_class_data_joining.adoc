@@ -49,4 +49,5 @@ requirement:: /req/data-joining/collections-collectionid-joins-joinid-get-succes
 requirement:: /req/data-joining/collections-collectionid-items-get-op
 requirement:: /req/data-joining/collections-collectionid-items-get-op-joinid
 requirement:: /req/data-joining/collections-collectionid-items-get-success-joinid
+requirement:: /req/data-joining/collections-collectionid-items-get-success-numberJoined
 ====

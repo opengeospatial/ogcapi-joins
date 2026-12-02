@@ -84,6 +84,7 @@ abstract-test:: /conf/data-joining/collections-collectionid-joins-joinid-get-suc
 abstract-test:: /conf/data-joining/collections-collectionid-items-get-op
 abstract-test:: /conf/data-joining/collections-collectionid-items-get-op-joinid
 abstract-test:: /conf/data-joining/collections-collectionid-items-get-success-joinid
+abstract-test:: /conf/data-joining/collections-collectionid-items-get-success-numberJoined
 ====
 
 ==== Collections {root}/collections
@@ -159,6 +160,8 @@ include::abstract_tests/data-joining/ATS_collections-collectionid-items-get-op.a
 include::abstract_tests/data-joining/ATS_collections-collectionid-items-get-op-joinid.adoc[]
 
 include::abstract_tests/data-joining/ATS_collections-collectionid-items-get-success-joinid.adoc[]
+
+include::abstract_tests/data-joining/ATS_collections-collectionid-items-get-success-numberJoined.adoc[]
 
 [[ats_join_source_delete]]
 ===  Conformance Class "Collection's Join Source Delete"
