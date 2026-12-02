@@ -543,6 +543,10 @@ include::./requirements/data-joining/REQ_collections-collectionid-items-get-op-j
 
 include::./requirements/data-joining/REQ_collections-collectionid-items-get-success-joinid.adoc[]
 
+In addition to the response defined in the <<OGC17-069r4, OGC API - Features - Part 1: Core>>, each response page may include information on the number of joined features (`numberJoined`).
+
+include::./requirements/data-joining/REQ_collections-collectionid-items-get-success-numberJoined.adoc[]
+
 ==== Error Situations
 See <<http_status_codes,HTTP status codes>> for general guidance.
 

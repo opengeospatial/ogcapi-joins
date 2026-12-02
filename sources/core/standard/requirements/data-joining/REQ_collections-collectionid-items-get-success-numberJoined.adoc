@@ -1,0 +1,23 @@
+[[req_data_joining_collections-collectionid-items-get-success-numberJoined]]
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/data-joining/collections-collectionid-items-get-success-numberJoined
+part::
+If a property `numberJoined` is included in the response, the value SHALL be identical to the number of features in the feature collection that contain joined properties.
+
+part:: The `numberJoined` property SHALL possess the following characteristics (using an OpenAPI Specification 3.0 fragment):
+
++
+----
+numberJoined:
+  description: The number of features in the feature collection that contain joined properties.
+  type: integer
+  minimum: 0
+  example: 10
+----
+
+part::
+A server MAY omit this information in a response, if the information about the number of joined features is not known or difficult to compute.
+====
