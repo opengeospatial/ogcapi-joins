@@ -63,7 +63,7 @@ Two common mechanisms to support cross-origin requests are:
 
 The OGC API - Joins standard doesn't specify a way to handle asynchronous queries. Different services may use different practices for performing them in situations where synchronous responding is not possible.
 
-One option for asynchronous query handling is to send an HTTP 308 response that includes a Location response header field with the URI of the location of the data where it will be located once the query has completed. If the user makes queries to the URI of the end-product before the data is available, the responses should use an HTTP code 202 and it they should include Retry-after response header field with a suggested interval in seconds to retry the data retrieval.
+One option for asynchronous query handling is to send an HTTP 308 response that includes a Location response header field with the URI of the location of the data where it will be located once the query has completed. If the user makes queries to the URI of the end-product before the data is available, the responses should use an HTTP code 202 and they should include Retry-after response header field with a suggested interval in seconds to retry the data retrieval.
 
 === API Landing Page
 
@@ -728,6 +728,12 @@ The OpenAPI specification currently supports the following https://github.com/OA
 * OpenID Connect Discovery.
 
 include::./requirements/oas30/REQ_oas30_oas-security.adoc[]
+
+[[oas_features]]
+=== Features
+
+include::./requirements/oas30/REC_oas30_oas-feature-key-properties.adoc[]
+
 
 [[rc_encodings]]
 == Encoding Requirements Classes

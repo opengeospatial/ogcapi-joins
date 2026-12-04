@@ -1,0 +1,10 @@
+[[rec_oas30_oas-feature-key-properties]]
+
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/oas30/oas-feature-key-properties
+part:: 
+The schema for the Response Objects of the HTTP GET operation for features SHOULD include key feature properties of the features in that feature collection.
+This is particularly helpful if filter parameters are defined for the collection.
+====

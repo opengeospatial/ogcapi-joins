@@ -31,7 +31,7 @@ The __data joining operations__ contains following functionalities:
 
 * Accessing the `Collection's Key Fields` using HTTP GET at path `/collections/{collectionId}/keys` provides information on the key fields of a Collection.
 
-* Accessing the `Join Sources` using HTTP GET at path `/collections/{collectionId}/joins`returns a list of join sources that are related to a specific collection that are available on the server. 
+* Accessing the `Join Sources` using HTTP GET at path `/collections/{collectionId}/joins` returns a list of join sources that are related to a specific collection that are available on the server. 
 
 * New `Join Sources` can be created by making a HTTP POST query at path `/collections/{collectionId}/joins`. This standard contains support for CSV input data format. The input data can be either uploaded to the server, represented by the requirements class "<<rc_file_uploading_with_query, Input File Upload>>" or they can be referenced via URL links, represented by the requirements class "<<rc_input_data_source_referencing_with_url, Input Data Source Referencing with URL>>". 
 
