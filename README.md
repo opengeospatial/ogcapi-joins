@@ -1,7 +1,7 @@
 # OGC API - Joins
 
 This GitHub repository contains a **draft** of the [OGC](https://www.ogc.org)'s
-multi-part standard for Web APIs that join data from input dat sources either with feature collections that are available on the server or directly with other input sources.
+multi-part standard for Web APIs that join data from input sources either with feature collections that are available on the server or directly with other input data sources.
 
 [OGC API standards](https://ogcapi.ogc.org/) define modular API building blocks to spatially enable Web APIs in a consistent way. [OpenAPI](https://openapis.org) is used to define the reusable
 API building blocks with responses in JSON and HTML.
@@ -10,7 +10,7 @@ The OGC API family of standards is organized by resource type. OGC API - Joins s
 
 ## Overview
 
-The OGC API - Joins draft standard is an extension of the OGC API - Common standard. The standard also extends the /items path from the OGC API - Features standard.
+The OGC API - Joins draft standard is an extension of the OGC API - Common - Part 1: Core, OGC API - Common - Part 2: Geospatial Data, and OGC API - Records - Part 1: Core standards.
 
 ```
 GET /collections
