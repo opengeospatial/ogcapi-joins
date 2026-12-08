@@ -18,7 +18,7 @@ The link relation types that are used in this document are listed in <<link-rela
 
 [[link-relations-table]]
 .Link Relations.
-[width="90%",cols="2,6a"]
+[width="90%",cols="3,6a"]
 |===
 2+|The following <<link-relations,registered link relation types [IANA]>> are used in this document:
 ^|*Link Relation* |*Purpose*
